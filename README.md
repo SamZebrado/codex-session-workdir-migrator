@@ -4,15 +4,11 @@
 ⚠️ 该工具仅适用于特定的 Codex 版本，架构可能随时变化。
 ⚠️ This tool only edits local Codex metadata on your own machine and is not affiliated with OpenAI.
 
-## 维护状态 / Maintenance status
+## 维护状态与兼容性
 
-我暂时不主动维护这个工具。仓库继续开放，欢迎提交 Issue 或 PR，尤其欢迎用合成测试数据补上新版 Codex 的兼容性验证。
+我暂时不主动维护，欢迎提交 Issue 或 PR。
 
-**同机更换工作目录，建议先用官方 CLI：** `codex resume -C "/path/to/new-workdir" <session-id>`。这会按 ID 续接原会话并指定本次 CLI 的工作目录，不需要手改会话文件。目录变更不等于授予写权限；请使用正常的授权流程，并在实际使用的客户端核对目录和权限。[官方命令说明](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-resume)
-
-**新版兼容性尚未验证。** 旧工具仍能识别传统的 `cwd` 字段，但较新的会话还可能记录独立的 `permission_profile`、`workspace_roots` 等元数据。旧工具对 `sandbox_policy` 的处理不能证明这些信息会正确迁移。不要在唯一一份真实会话上直接运行 `apply --yes`；如需评估本工具，请先备份并在测试副本上运行只读 `plan`。
-
-**Active maintenance is paused.** Issues and pull requests are welcome, especially compatibility tests using synthetic fixtures. For changing directories on the same machine, try the official CLI command above first. Compatibility with newer Codex session and permission metadata is unverified.
+新版 Codex 的兼容性尚未验证。可能受影响的字段包括 JSONL 中的 `session_meta.payload.cwd`、`turn_context.payload.cwd`、`turn_context.payload.permission_profile`、`turn_context.payload.workspace_roots`，以及 SQLite 中的 `threads.cwd`、`threads.sandbox_policy`。旧工具处理的是原有的目录和沙箱字段，没有验证新版独立权限字段的行为。
 
 ## 核心功能
 
